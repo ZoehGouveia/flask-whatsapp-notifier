@@ -16,6 +16,21 @@ def montar_mensagem(numero_pedido: str, status: str) -> str:
         f"Qualquer dúvida, estamos à disposição. ✅"
     )
 
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({
+        "message": "Flask WhatsApp Notifier API",
+        "endpoints": {
+            "/notify": "GET - Enviar notificação WhatsApp",
+            "parameters": {
+                "numeroWhatsapp": "Número do WhatsApp (ex: 5511999999999)",
+                "numeroPedido": "Número do pedido (ex: 12345)",
+                "Status": "Status do pedido (ex: Enviado, Em Separação, Entregue)"
+            }
+        },
+        "example": "/notify?numeroWhatsapp=5511914693221&numeroPedido=99999&Status=Enviado"
+    })
+
 @app.route('/notify', methods=['GET'])
 def notify():
     # Obter parâmetros da query string
