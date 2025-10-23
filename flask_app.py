@@ -91,4 +91,8 @@ def notify():
     })
 
 if __name__ == '__main__':
+    # Para desenvolvimento local
     app.run(debug=True, host='0.0.0.0', port=5000)
+else:
+    # Para produção (Railway/Heroku)
+    app = app
